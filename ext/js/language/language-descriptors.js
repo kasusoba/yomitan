@@ -64,6 +64,9 @@ import {addSerboCroatianDiacritics, removeSerboCroatianAccentMarks} from './sh/s
 import {albanianTransforms} from './sq/albanian-transforms.js';
 import {capitalizeFirstLetter, decapitalize, removeAlphabeticDiacritics} from './text-processors.js';
 import {tagalogTransforms} from './tl/tagalog-transforms.js';
+import {removeUkrainianDiacritics, ukrainianApostropheVariants} from './uk/ukrainian-text-preprocessors.js';
+import {ukrainianTransforms} from './uk/ukrainian-transforms.js';
+import {isStringPartiallyUkrainian} from './uk/ukrainian.js';
 import {normalizeDiacritics} from './vi/viet-text-preprocessors.js';
 import {convertFinalLetters, convertYiddishLigatures} from './yi/yiddish-text-postprocessors.js';
 import {combineYiddishLigatures, removeYiddishDiacritics} from './yi/yiddish-text-preprocessors.js';
@@ -135,6 +138,13 @@ const languageDescriptors = [
         iso639_3: 'bul',
         name: 'Bulgarian',
         exampleText: 'чета',
+        textPreprocessors: capitalizationPreprocessors,
+    },
+    {
+        iso: 'br',
+        iso639_3: 'bre',
+        name: 'Breton',
+        exampleText: 'lenn',
         textPreprocessors: capitalizationPreprocessors,
     },
     {
@@ -269,6 +279,13 @@ const languageDescriptors = [
         languageTransforms: ancientGreekTransforms,
     },
     {
+        iso: 'gv',
+        iso639_3: 'glv',
+        name: 'Manx',
+        exampleText: 'lhaih',
+        textPreprocessors: capitalizationPreprocessors,
+    },
+    {
         // no 2 letter iso for hawaiian
         iso: 'haw',
         iso639_3: 'haw',
@@ -368,6 +385,13 @@ const languageDescriptors = [
         languageTransforms: georgianTransforms,
     },
     {
+        iso: 'kk',
+        iso639_3: 'kaz',
+        name: 'Kazakh',
+        exampleText: 'оқу', // Kazakh for "to read"
+        textPreprocessors: capitalizationPreprocessors,
+    },
+    {
         iso: 'kn',
         iso639_3: 'kan',
         name: 'Kannada',
@@ -393,6 +417,13 @@ const languageDescriptors = [
         languageTransforms: koreanTransforms,
     },
     {
+        iso: 'kw',
+        iso639_3: 'cor',
+        name: 'Cornish',
+        exampleText: 'lenna',
+        textPreprocessors: capitalizationPreprocessors,
+    },
+    {
         iso: 'mn',
         iso639_3: 'mon',
         name: 'Mongolian',
@@ -404,6 +435,13 @@ const languageDescriptors = [
         iso639_3: 'mlt',
         name: 'Maltese',
         exampleText: 'kiteb',
+        textPreprocessors: capitalizationPreprocessors,
+    },
+    {
+        iso: 'hy',
+        iso639_3: 'hye',
+        name: 'Armenian',
+        exampleText: 'կարդալ',
         textPreprocessors: capitalizationPreprocessors,
     },
     {
@@ -530,7 +568,13 @@ const languageDescriptors = [
         iso639_3: 'ukr',
         name: 'Ukrainian',
         exampleText: 'читати',
-        textPreprocessors: capitalizationPreprocessors,
+        isTextLookupWorthy: isStringPartiallyUkrainian,
+        textPreprocessors: {
+            ...capitalizationPreprocessors,
+            removeUkrainianDiacritics,
+            ukrainianApostropheVariants,
+        },
+        languageTransforms: ukrainianTransforms,
     },
     {
         iso: 'vi',
