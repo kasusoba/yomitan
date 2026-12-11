@@ -590,6 +590,7 @@ export class OptionsUtil {
             this._updateVersion76,
             this._updateVersion77,
             this._updateVersion78,
+            this._updateVersion79,
         ];
         /* eslint-enable @typescript-eslint/unbound-method */
         if (typeof targetVersion === 'number' && targetVersion < result.length) {
@@ -1862,10 +1863,20 @@ export class OptionsUtil {
     }
 
     /**
-     *  - Add anki.viewNoteButtonAction, defaulting to the existing behavior of opening the Anki window.
+     *  - Added scanning.scanOnDoubleClick
      *  @type {import('options-util').UpdateFunction}
      */
     async _updateVersion78(options) {
+        for (const profile of options.profiles) {
+            profile.options.scanning.scanOnDoubleClick = false;
+        }
+    }
+
+    /**
+     *  - Add anki.viewNoteButtonAction, defaulting to the existing behavior of opening the Anki window.
+     *  @type {import('options-util').UpdateFunction}
+     */
+    async _updateVersion79(options) {
         for (const profile of options.profiles) {
             profile.options.anki.viewNoteButtonAction = 'anki-window';
         }
